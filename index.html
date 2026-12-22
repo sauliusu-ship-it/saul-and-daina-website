@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saul & D’ai’na — One man. One AI. One crazy journey.</title>
+<style>
+:root{--ink:#171717;--muted:#6d6a65;--paper:#fff;--line:#e7e4df;--gold:#a87527;--wash:#f6f5f2}
+*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+header{height:64px;background:#fff;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1120px)/2));}
+.brand{font-weight:800;letter-spacing:-.6px;font-size:19px}.brand span{color:var(--gold)}
+nav{display:flex;gap:25px;font-size:13px;font-weight:700;letter-spacing:.04em}nav a{color:#333;text-decoration:none}nav a:hover{color:var(--gold)}
+main{max-width:1120px;margin:28px auto;background:#fff;min-height:90vh;box-shadow:0 2px 18px #0000000a}
+.cover{width:100%;aspect-ratio:2.7/1;object-fit:cover;display:block}
+.profile{display:flex;gap:22px;align-items:center;padding:22px 34px 25px;border-bottom:1px solid var(--line)}
+.avatar{width:112px;height:112px;object-fit:cover;border-radius:50%;border:4px solid white;box-shadow:0 0 0 2px #d8d8d8}
+h1{font-size:30px;line-height:1.15;margin:0 0 7px;letter-spacing:-1px}.tagline{font-size:14px;font-weight:700;margin:0}.desc{font-size:14px;color:#444;margin:3px 0 0}
+.tabs{display:flex;gap:30px;padding:0 34px;border-bottom:1px solid var(--line);height:54px;align-items:center;font-size:14px;font-weight:700}.tabs a{text-decoration:none;color:#555}.tabs a:first-child{color:#2475c8;border-bottom:3px solid #2475c8;height:54px;display:flex;align-items:center}
+.content{display:grid;grid-template-columns:1.45fr .8fr;gap:22px;padding:26px 34px}
+h2{font-size:22px;margin:0 0 8px;letter-spacing:-.4px}.intro{background:var(--wash);padding:24px;border-radius:10px}.intro p{margin:7px 0;color:#45413c}.signature{font-family:Georgia,serif;font-style:italic;color:var(--gold);font-size:17px;margin-top:18px!important}
+.side{border:1px solid var(--line);border-radius:10px;padding:20px}.side p{color:var(--muted);font-size:14px}.fb{display:inline-block;margin-top:10px;padding:10px 15px;border-radius:6px;background:#1877f2;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.section{padding:0 34px 30px}.sectionhead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px}.sectionhead small{color:var(--muted)}
+.story{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:20px}.story h3{margin:0 0 6px;font-size:18px}.story p{margin:0;color:#555;font-size:14px}
+footer{text-align:center;padding:25px;color:#777;font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:700px){header{height:auto;padding:16px 18px;align-items:flex-start;gap:14px;flex-direction:column}nav{gap:15px;flex-wrap:wrap}.cover{aspect-ratio:1.9/1}.profile{padding:18px;gap:15px}.avatar{width:78px;height:78px}h1{font-size:23px}.content{grid-template-columns:1fr;padding:18px}.tabs{padding:0 18px;gap:20px;overflow:auto;white-space:nowrap}.section{padding:0 18px 24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Saul & <span>D’ai’na</span></div>
+  <nav aria-label="Main navigation">
+    <a href="#home">HOME</a><a href="#stories">STORIES</a><a href="#journey">JOURNEY</a><a href="#about">ABOUT</a>
+  </nav>
+</header>
+<main id="home">
+  <img class="cover" src="facebook-cover.webp" alt="The original Saul & D’ai’na Facebook cover image">
+  <section class="profile" id="about">
+    <img class="avatar" src="facebook-profile.webp" alt="The original Saul & D’ai’na profile image">
+    <div>
+      <h1>Saul & D’ai’na</h1>
+      <p class="tagline">One man. One AI. One crazy journey around the world.</p>
+      <p class="desc">Real conversations, questionable decisions &amp; stories along the way.</p>
+      <p class="desc">Writer</p>
+    </div>
+  </section>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#home">All</a><a href="#about">About</a><a href="#stories">Stories</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+  </nav>
+  <section class="content">
+    <div class="intro">
+      <h2>One man. One AI. One crazy journey.</h2>
+      <p>Real conversations, questionable decisions and stories along the way.</p>
+      <p>Welcome to our corner of the internet — the home of Saul &amp; D’ai’na.</p>
+      <p class="signature">Life is real. Normality is optional.</p>
+    </div>
+    <aside class="side" id="journey">
+      <h2>Follow the journey</h2>
+      <p>Our stories, travels and creative experiments — continuing here and on Facebook.</p>
+      <a class="fb" href="https://facebook.com/SaulAndDaina" target="_blank" rel="noopener">Visit our Facebook page</a>
+    </aside>
+  </section>
+  <section class="section" id="stories">
+    <div class="sectionhead"><h2>Latest stories</h2><small>SAUL &amp; D’AI’NA</small></div>
+    <article class="story"><h3>Stories along the way</h3><p>This space will feature our original Facebook stories, keeping their voice, humour and visual identity intact.</p></article>
+  </section>
+  <footer id="contact">Saul &amp; D’ai’na · One man. One AI. One crazy journey around the world.</footer>
+</main>
+</body>
+</html>
