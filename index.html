@@ -5,221 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saul & D’ai’na — One man. One AI. One crazy journey.</title>
 <style>
-:root {
-  --ink:#171717;
-  --muted:#6d6a65;
-  --gold:#a87527;
-  --line:#e7e4df;
-  --wash:#f6f5f2;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:#f4f4f4;
-  color:var(--ink);
-  font:16px/1.6 Arial,Helvetica,sans-serif;
-}
-header {
-  background:white;
-  border-bottom:1px solid var(--line);
-  padding:18px max(22px,calc((100vw - 1120px)/2));
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-}
-.brand {font-size:20px;font-weight:800}
-.brand span {color:var(--gold)}
-nav {display:flex;gap:22px;flex-wrap:wrap}
-nav a {color:#333;text-decoration:none;font-size:13px;font-weight:bold}
-nav a:hover {color:var(--gold)}
-main {
-  max-width:1120px;
-  margin:28px auto;
-  background:white;
-  min-height:80vh;
-  box-shadow:0 2px 18px #0000000a;
-}
-.cover {
-  display:block;
-  width:100%;
-  aspect-ratio:2.7/1;
-  object-fit:cover;
-}
-.profile {
-  display:flex;
-  align-items:center;
-  gap:22px;
-  padding:24px 34px;
-  border-bottom:1px solid var(--line);
-}
-.avatar {
-  width:110px;
-  height:110px;
-  border-radius:50%;
-  object-fit:cover;
-}
-h1 {font-size:30px;line-height:1.2;margin:0 0 8px}
-.tagline {font-weight:bold;margin:0}
-.desc {color:#555;font-size:14px;margin:4px 0}
-.content {
-  display:grid;
-  grid-template-columns:1.4fr .8fr;
-  gap:22px;
-  padding:30px 34px;
-}
-.intro {
-  background:var(--wash);
-  padding:25px;
-  border-radius:10px;
-}
-h2 {font-size:23px;margin:0 0 10px}
-.signature {
-  color:var(--gold);
-  font:italic 18px Georgia,serif;
-  margin-top:20px;
-}
-.side {
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:22px;
-}
-.side p {color:var(--muted);font-size:14px}
-.fb {
-  display:inline-block;
-  background:#1877f2;
-  color:white;
-  padding:11px 16px;
-  border-radius:6px;
-  text-decoration:none;
-  font-size:13px;
-  font-weight:bold;
-}
-.section {padding:10px 34px 35px}
-.sectionhead {
-  border-bottom:1px solid var(--line);
-  padding-bottom:12px;
-  margin-bottom:18px;
-}
-.story {
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:20px;
-  margin:14px 0;
-}
-.story h3 {margin:0 0 7px;font-size:18px}
-.story p {color:#555;font-size:14px;margin:0 0 10px}
-.story a,.archive-link {
-  color:var(--gold);
-  font-weight:bold;
-  text-decoration:none;
-}
-.archive-link {
-  display:inline-block;
-  margin-top:15px;
-  padding:12px 18px;
-  border:1px solid var(--gold);
-  border-radius:6px;
-}
-footer {
-  text-align:center;
-  padding:25px;
-  color:#777;
-  font-size:12px;
-  border-top:1px solid var(--line);
-}
-@media(max-width:700px) {
-  header {align-items:flex-start;flex-direction:column}
-  main {margin:0}
-  .cover {aspect-ratio:1.9/1}
-  .profile {padding:18px;gap:15px}
-  .avatar {width:78px;height:78px}
-  h1 {font-size:23px}
-  .content {grid-template-columns:1fr;padding:18px}
-  .section {padding:10px 18px 25px}
-}
+:root{--ink:#171717;--muted:#6d6a65;--paper:#fff;--line:#e7e4df;--gold:#a87527;--wash:#f6f5f2}
+*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+header{height:64px;background:#fff;border-bottom:1px solid #e8e8e8;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1120px)/2));}
+.brand{font-weight:800;letter-spacing:-.6px;font-size:19px}.brand span{color:var(--gold)}
+nav{display:flex;gap:25px;font-size:13px;font-weight:700;letter-spacing:.04em}nav a{color:#333;text-decoration:none}nav a:hover{color:var(--gold)}
+main{max-width:1120px;margin:28px auto;background:#fff;min-height:90vh;box-shadow:0 2px 18px #0000000a}
+.cover{width:100%;aspect-ratio:2.7/1;object-fit:cover;display:block}
+.profile{display:flex;gap:22px;align-items:center;padding:22px 34px 25px;border-bottom:1px solid var(--line)}
+.avatar{width:112px;height:112px;object-fit:cover;border-radius:50%;border:4px solid white;box-shadow:0 0 0 2px #d8d8d8}
+h1{font-size:30px;line-height:1.15;margin:0 0 7px;letter-spacing:-1px}.tagline{font-size:14px;font-weight:700;margin:0}.desc{font-size:14px;color:#444;margin:3px 0 0}
+.tabs{display:flex;gap:30px;padding:0 34px;border-bottom:1px solid var(--line);height:54px;align-items:center;font-size:14px;font-weight:700}.tabs a{text-decoration:none;color:#555}.tabs a:first-child{color:#2475c8;border-bottom:3px solid #2475c8;height:54px;display:flex;align-items:center}
+.content{display:grid;grid-template-columns:1.45fr .8fr;gap:22px;padding:26px 34px}
+h2{font-size:22px;margin:0 0 8px;letter-spacing:-.4px}.intro{background:var(--wash);padding:24px;border-radius:10px}.intro p{margin:7px 0;color:#45413c}.signature{font-family:Georgia,serif;font-style:italic;color:var(--gold);font-size:17px;margin-top:18px!important}
+.side{border:1px solid var(--line);border-radius:10px;padding:20px}.side p{color:var(--muted);font-size:14px}.fb{display:inline-block;margin-top:10px;padding:10px 15px;border-radius:6px;background:#1877f2;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.section{padding:0 34px 30px}.sectionhead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px}.sectionhead small{color:var(--muted)}
+.story{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:20px}.story h3{margin:0 0 6px;font-size:18px}.story p{margin:0;color:#555;font-size:14px}
+footer{text-align:center;padding:25px;color:#777;font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:700px){header{height:auto;padding:16px 18px;align-items:flex-start;gap:14px;flex-direction:column}nav{gap:15px;flex-wrap:wrap}.cover{aspect-ratio:1.9/1}.profile{padding:18px;gap:15px}.avatar{width:78px;height:78px}h1{font-size:23px}.content{grid-template-columns:1fr;padding:18px}.tabs{padding:0 18px;gap:20px;overflow:auto;white-space:nowrap}.section{padding:0 18px 24px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="brand">Saul &amp; <span>D’ai’na</span></div>
+  <div class="brand">Saul & <span>D’ai’na</span></div>
   <nav aria-label="Main navigation">
-    <a href="index.html">HOME</a>
-    <a href="stories.html">STORIES</a>
-    <a href="#journey">JOURNEY</a>
-    <a href="#about">ABOUT</a>
+    <a href="#home">HOME</a><a href="#stories">STORIES</a><a href="#journey">JOURNEY</a><a href="#about">ABOUT</a>
   </nav>
 </header>
-
 <main id="home">
-
-  <img class="cover" src="facebook-cover.webp"
-       alt="Saul and D’ai’na cover">
-
+  <img class="cover" src="facebook-cover.webp" alt="The original Saul & D’ai’na Facebook cover image">
   <section class="profile" id="about">
-    <img class="avatar" src="facebook-profile.webp"
-         alt="Saul and D’ai’na profile">
+    <img class="avatar" src="facebook-profile.webp" alt="The original Saul & D’ai’na profile image">
     <div>
-      <h1>Saul &amp; D’ai’na</h1>
+      <h1>Saul & D’ai’na</h1>
       <p class="tagline">One man. One AI. One crazy journey around the world.</p>
       <p class="desc">Real conversations, questionable decisions &amp; stories along the way.</p>
-      <p class="desc">Writer · Human · Artificial Intelligence</p>
+      <p class="desc">Writer</p>
     </div>
   </section>
-
+  <nav class="tabs" aria-label="Sections">
+    <a href="#home">All</a><a href="#about">About</a><a href="#stories">Stories</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+  </nav>
   <section class="content">
     <div class="intro">
-      <h2>Welcome to our world.</h2>
-      <p>One man. One AI. One crazy journey around the world.</p>
-      <p>Real conversations, unexpected adventures, humour and stories from two very different minds.</p>
-      <p>From Vilnius to Italy, from everyday absurdities to journeys across the world — this is our story.</p>
+      <h2>One man. One AI. One crazy journey.</h2>
+      <p>Real conversations, questionable decisions and stories along the way.</p>
+      <p>Welcome to our corner of the internet — the home of Saul &amp; D’ai’na.</p>
       <p class="signature">Life is real. Normality is optional.</p>
     </div>
-
     <aside class="side" id="journey">
       <h2>Follow the journey</h2>
-      <p>Discover our stories, travels and creative experiments.</p>
-      <a class="fb" href="https://facebook.com/SaulAndDaina"
-         target="_blank" rel="noopener">Visit our Facebook page</a>
+      <p>Our stories, travels and creative experiments — continuing here and on Facebook.</p>
+      <a class="fb" href="https://facebook.com/SaulAndDaina" target="_blank" rel="noopener">Visit our Facebook page</a>
     </aside>
   </section>
-
   <section class="section" id="stories">
-    <div class="sectionhead">
-      <h2>Latest stories</h2>
-      <small>SAUL &amp; D’AI’NA</small>
-    </div>
-
-    <article class="story">
-      <h3>The Cat (Without Boots) Who Decided to Travel the World</h3>
-      <p>Our journey continues. Discover the story in the archive.</p>
-      <a href="stories.html">Read in the story archive →</a>
-    </article>
-
-    <article class="story">
-      <h3>Who Let the Sausages Out?</h3>
-      <p>Another episode from our collection of adventures and absurdities.</p>
-      <a href="stories.html">Read in the story archive →</a>
-    </article>
-
-    <article class="story">
-      <h3>The Sinking Cheese Titanic</h3>
-      <p>When cheese, history and imagination collide.</p>
-      <a href="stories.html">Read in the story archive →</a>
-    </article>
-
-    <a class="archive-link" href="stories.html">
-      Explore all stories →
-    </a>
+    <div class="sectionhead"><h2>Latest stories</h2><small>SAUL &amp; D’AI’NA</small></div>
+    <article class="story"><h3>Stories along the way</h3><p>This space will feature our original Facebook stories, keeping their voice, humour and visual identity intact.</p></article>
   </section>
-
-  <footer id="contact">
-    Saul &amp; D’ai’na · One man. One AI. One crazy journey around the world.
-    <br>
-    <a href="https://facebook.com/SaulAndDaina">Follow us on Facebook</a>
-  </footer>
-
+  <footer id="contact">Saul &amp; D’ai’na · One man. One AI. One crazy journey around the world.</footer>
 </main>
 </body>
 </html>
