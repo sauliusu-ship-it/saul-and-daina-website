@@ -20,7 +20,7 @@ h1{font-size:30px;line-height:1.15;margin:0 0 7px;letter-spacing:-1px}.tagline{f
 h2{font-size:22px;margin:0 0 8px;letter-spacing:-.4px}.intro{background:var(--wash);padding:24px;border-radius:10px}.intro p{margin:7px 0;color:#45413c}.signature{font-family:Georgia,serif;font-style:italic;color:var(--gold);font-size:17px;margin-top:18px!important}
 .side{border:1px solid var(--line);border-radius:10px;padding:20px}.side p{color:var(--muted);font-size:14px}.fb{display:inline-block;margin-top:10px;padding:10px 15px;border-radius:6px;background:#1877f2;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
 .section{padding:0 34px 30px}.sectionhead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px}.sectionhead small{color:var(--muted)}
-.story{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:20px}.story h3{margin:0 0 6px;font-size:18px}.story p{margin:0;color:#555;font-size:14px}
+.story{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:20px}.story h3{margin:0 0 6px;font-size:18px}.story p{margin:0;color:#555;font-size:14px}.story-feature{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center}.story-feature img{width:100%;height:auto;display:block;border-radius:8px}.story a{display:inline-block;margin-top:10px;color:var(--gold);font-weight:700;text-decoration:none}.archive-link{display:inline-block;margin-top:16px;padding:11px 16px;border:1px solid var(--gold);border-radius:6px;color:var(--gold);font-weight:700;text-decoration:none}@media(max-width:700px){.story-feature{grid-template-columns:1fr}}
 footer{text-align:center;padding:25px;color:#777;font-size:12px;border-top:1px solid var(--line)}
 @media(max-width:700px){header{height:auto;padding:16px 18px;align-items:flex-start;gap:14px;flex-direction:column}nav{gap:15px;flex-wrap:wrap}.cover{aspect-ratio:1.9/1}.profile{padding:18px;gap:15px}.avatar{width:78px;height:78px}h1{font-size:23px}.content{grid-template-columns:1fr;padding:18px}.tabs{padding:0 18px;gap:20px;overflow:auto;white-space:nowrap}.section{padding:0 18px 24px}}
 </style>
@@ -29,7 +29,7 @@ footer{text-align:center;padding:25px;color:#777;font-size:12px;border-top:1px s
 <header>
   <div class="brand">Saul & <span>D’ai’na</span></div>
   <nav aria-label="Main navigation">
-    <a href="#home">HOME</a><a href="#stories">STORIES</a><a href="#journey">JOURNEY</a><a href="#about">ABOUT</a>
+    <a href="index.html">HOME</a><a href="stories.html">STORIES</a><a href="#journey">JOURNEY</a><a href="#about">ABOUT</a>
   </nav>
 </header>
 <main id="home">
@@ -44,7 +44,7 @@ footer{text-align:center;padding:25px;color:#777;font-size:12px;border-top:1px s
     </div>
   </section>
   <nav class="tabs" aria-label="Sections">
-    <a href="#home">All</a><a href="#about">About</a><a href="#stories">Stories</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    <a href="#home">All</a><a href="#about">About</a><a href="stories.html">Stories</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
   </nav>
   <section class="content">
     <div class="intro">
@@ -61,7 +61,29 @@ footer{text-align:center;padding:25px;color:#777;font-size:12px;border-top:1px s
   </section>
   <section class="section" id="stories">
     <div class="sectionhead"><h2>Latest stories</h2><small>SAUL &amp; D’AI’NA</small></div>
-    <article class="story"><h3>Stories along the way</h3><p>This space will feature our original Facebook stories, keeping their voice, humour and visual identity intact.</p></article>
+
+    <article class="story story-feature">
+      <img src="images/blueberry-journey.webp" alt="The Cat (Without Boots) Who Decided to Travel the World — original illustration">
+      <div>
+        <h3>The Cat (Without Boots) Who Decided to Travel the World</h3>
+        <p>One man. One AI. One dog. One cat. One crazy journey around the world.</p>
+        <a href="stories.html">Explore the story archive →</a>
+      </div>
+    </article>
+
+    <article class="story">
+      <h3>Who Let the Sausages Out?</h3>
+      <p>Another episode from our collection of conversations, humour and absurdities.</p>
+      <a href="stories.html">Explore the story archive →</a>
+    </article>
+
+    <article class="story">
+      <h3>The Sinking Cheese Titanic</h3>
+      <p>When cheese, history and imagination collide.</p>
+      <a href="stories.html">Explore the story archive →</a>
+    </article>
+
+    <a class="archive-link" href="stories.html">Explore all 73 stories →</a>
   </section>
   <footer id="contact">Saul &amp; D’ai’na · One man. One AI. One crazy journey around the world.</footer>
 </main>
