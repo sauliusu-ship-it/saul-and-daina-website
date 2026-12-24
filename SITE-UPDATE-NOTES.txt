@@ -1,9 +1,9 @@
-SAUL & D’AI’NA website update
+SAUL & D’ai’na website update
 
-- Stories in archive: 73
-- Stories with matched original photos: 39
-- Stories without confidently matched original photos: 34
-- stories.html is ordered by the publication dates already recorded in each story entry, newest first.
-- Each story card shows its matched image thumbnail; text-only stories are clearly marked TEXT.
-- The Facebook image mapping supplied with the ZIP contains 39 confident matches. No image was guessed for unmatched stories.
-- The original Facebook post image set is not complete in this ZIP; this package preserves all image files supplied in it.
+- 73 story entries retained in stories.html and ordered by first-publication date (newest first).
+- 58 Facebook page image posts are available in facebook-gallery.html.
+- 52 of the 73 story entries have a confidently matched image displayed in the story list and expanded story.
+- 21 entries remain without a confidently verified image match; they are intentionally left without a guessed image.
+- The full supplied image sets and mapping/manifests are included under images/ and in the root CSV files.
+
+The Facebook Gallery is a separate chronological view of the 58 exported Facebook image posts.
