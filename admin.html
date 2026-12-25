@@ -84,7 +84,14 @@ async function refresh(){
  const {data:stories,error}=await supabase.from('stories').select('*').order('sort_order').order('created_at',{ascending:false});
  if(error){message('loginStatus',error.message,'error');return}
  $('storyList').innerHTML=stories.length?stories.map(s=>'<div class="story-row"><div><strong>'+esc(s.title)+'</strong><small>'+esc(s.language)+' · '+(s.is_published?'Published':'Draft')+' · '+esc(s.slug)+'</small></div><div class="actions"><button class="secondary" data-edit="'+s.id+'">Edit</button></div></div>').join(''):'<p class="muted">No stories in the database yet.</p>';
- $('storyList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>editStory(stories.find(s=>s.id===b.dataset.edit))));
+ $('storyList').onclick=(event)=>{
+  const button=event.target.closest('button[data-edit]');
+  if(!button)return;
+  const story=stories.find(item=>item.id===button.dataset.edit);
+  if(!story){message('loginStatus','Could not find this story. Refresh the archive and try again.','error');return}
+  try{editStory(story);$('editor').scrollIntoView({behavior:'smooth',block:'start'});}
+  catch(error){message('loginStatus','Could not open editor: '+error.message,'error');}
+ };
  await refreshMedia();
 }
 async function refreshMedia(){
