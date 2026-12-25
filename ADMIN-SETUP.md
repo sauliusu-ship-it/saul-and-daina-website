@@ -18,5 +18,5 @@ The Supabase publishable key in admin.html is intended for browser use. Never pl
 ## Deployment
 This file is staged on the feature branch `feature/content-admin-cms-2026-12-25`. It must be reviewed and merged before it appears on the production website.
 
-## Current limitation
-The existing `stories.html` archive is still a static HTML archive. This admin writes to Supabase; the public archive needs a separate integration change before database stories appear on the website.
+## Public archive
+`stories.html` keeps the original 73 static entries and also loads published database stories from Supabase via `stories-live.js`.
