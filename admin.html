@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAUL & D’ai’na — Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:dark;--bg:#111;--panel:#1b1b1b;--line:#333;--ink:#f4f1eb;--muted:#aaa;--gold:#c49a54;--red:#e58b82;--green:#8bc49b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,sans-serif}
+header{padding:18px max(20px,calc((100vw - 1100px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;letter-spacing:.02em}.brand span{color:var(--gold)}a{color:var(--gold)}
+main{max-width:1100px;margin:34px auto;padding:0 20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin:18px 0}
+h1{font-size:28px;margin:0 0 6px}h2{font-size:20px;margin:0 0 16px}.muted{color:var(--muted)}label{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #444;border-radius:8px;background:#101010;color:var(--ink);font:inherit}
+textarea{min-height:190px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{border:0;border-radius:8px;padding:11px 16px;background:var(--gold);color:#17120a;font-weight:700;cursor:pointer;margin:8px 8px 0 0}button.secondary{background:#343434;color:var(--ink)}button.danger{background:#693b39;color:#fff}button:disabled{opacity:.5;cursor:wait}
+.hidden{display:none!important}.status{padding:10px 12px;border-radius:8px;background:#242424;color:var(--muted);margin:14px 0}.status.error{color:var(--red)}.status.ok{color:var(--green)}
+.story-row{padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.story-row small{display:block;color:var(--muted)}
+.actions{white-space:nowrap}.preview{max-width:180px;max-height:120px;object-fit:cover;border-radius:8px;margin-top:8px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}header{gap:12px;align-items:flex-start;flex-direction:column}.story-row{align-items:flex-start;flex-direction:column}.actions{white-space:normal}}
+</style>
+</head>
+<body>
+<header><div class="brand">SAUL &amp; <span>D’AI’NA</span> · ADMIN</div><a href="index.html">← Back to website</a></header>
+<main>
+<section id="login" class="panel">
+<h1>Content administration</h1><p class="muted">Sign in with the administrator account. Public registration is disabled.</p>
+<label for="email">Email</label><input id="email" type="email" autocomplete="username">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
+<button id="loginBtn">Sign in</button><button id="forgotPasswordBtn" class="secondary" type="button">Send password reset link</button><div id="loginStatus" class="status" role="status">Administrator access only.</div>
+</section>
+<section id="recovery" class="panel hidden">
+<h1>Choose a new password</h1>
+<p class="muted">Set a new password for the administrator account.</p>
+<label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8">
+<button id="updatePasswordBtn">Update password</button>
+<div id="recoveryStatus" class="status" role="status">Enter a new password.</div>
+</section>
+<section id="workspace" class="hidden">
+<div class="panel">
+<div class="grid"><div><h1>Story archive</h1><p class="muted">Create, edit and publish stories.</p></div><div style="text-align:right"><button class="secondary" id="newStory">＋ New story</button><button class="secondary" id="logout">Sign out</button></div></div>
+<div id="storyList"></div>
+</div>
+<div class="panel hidden" id="editor">
+<h2 id="editorTitle">New story</h2>
+<input type="hidden" id="storyId">
+<label for="title">Title</label><input id="title" maxlength="240" required>
+<label for="slug">URL slug</label><input id="slug" maxlength="180" required>
+<label for="excerpt">Short description</label><textarea id="excerpt" style="min-height:80px"></textarea>
+<label for="body">Story text</label><textarea id="body"></textarea>
+<div class="grid">
+<div><label for="language">Language</label><select id="language"><option value="en">English</option><option value="lt">Lithuanian</option><option value="it">Italian</option></select></div>
+<div><label for="sortOrder">Sort order</label><input id="sortOrder" type="number" value="0"></div>
+</div>
+<label for="cover">Cover image path / URL</label><input id="cover" placeholder="site-media/filename.jpg or https://…">
+<label for="imageFile">Upload image</label><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+<div id="uploadStatus" class="muted"></div>
+<label><input id="published" type="checkbox" style="width:auto;margin-right:8px">Published (visible to visitors)</label>
+<div><button id="saveStory">Save story</button><button class="secondary" id="cancelEdit">Cancel</button><button class="danger" id="deleteStory">Delete story</button></div>
+<div id="editorStatus" class="status" role="status">Changes are saved to Supabase.</div>
+</div>
+<div class="panel">
+<h2>Media library</h2><p class="muted">Images are publicly viewable when linked, but only an administrator can upload or delete them. Maximum file size: 10 MB.</p>
+<div id="mediaList"></div>
+</div>
+</section>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/+esm';
+const SUPABASE_URL='https://zbchujjagdllvrkwzbgu.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_Makh4mp2sk8I2jPLVdqsRw_8LvT2_7u';
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+function message(id,text,type=''){const el=$(id);el.textContent=text;el.className='status '+type}
+function slugify(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function currentAdmin(){
+ const {data:{user},error}=await supabase.auth.getUser();
+ if(error||!user)return false;
+ return user.app_metadata?.role==='admin';
+}
+async function refresh(){
+ const {data:stories,error}=await supabase.from('stories').select('*').order('sort_order').order('created_at',{ascending:false});
+ if(error){message('loginStatus',error.message,'error');return}
+ $('storyList').innerHTML=stories.length?stories.map(s=>'<div class="story-row"><div><strong>'+esc(s.title)+'</strong><small>'+esc(s.language)+' · '+(s.is_published?'Published':'Draft')+' · '+esc(s.slug)+'</small></div><div class="actions"><button class="secondary" data-edit="'+s.id+'">Edit</button></div></div>').join(''):'<p class="muted">No stories in the database yet.</p>';
+ $('storyList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>editStory(stories.find(s=>s.id===b.dataset.edit))));
+ await refreshMedia();
+}
+async function refreshMedia(){
+ const {data,error}=await supabase.from('media_assets').select('*').order('created_at',{ascending:false}).limit(30);
+ if(error){$('mediaList').textContent=error.message;return}
+ $('mediaList').innerHTML=data.length?data.map(m=>'<div class="story-row"><div><strong>'+esc(m.storage_path.split('/').pop())+'</strong><small>'+esc(m.alt_text)+' · '+esc(m.mime_type||'file')+'</small><img class="preview" src="'+supabase.storage.from('site-media').getPublicUrl(m.storage_path).data.publicUrl+'" alt="'+esc(m.alt_text)+'"></div><div class="actions"><button class="secondary" data-copy="'+esc(m.storage_path)+'">Copy path</button></div></div>').join(''):'<p class="muted">No uploaded images yet.</p>';
+ $('mediaList').querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied';}));
+}
+function editStory(s=null){
+ $('editor').classList.remove('hidden');$('editorTitle').textContent=s?'Edit story':'New story';
+ $('storyId').value=s?.id||'';$('title').value=s?.title||'';$('slug').value=s?.slug||'';$('excerpt').value=s?.excerpt||'';$('body').value=s?.body||'';$('language').value=s?.language||'en';$('sortOrder').value=s?.sort_order??0;$('cover').value=s?.cover_image_path||'';$('published').checked=!!s?.is_published;$('deleteStory').classList.toggle('hidden',!s);message('editorStatus','Changes are saved to Supabase.');
+}
+$('title').addEventListener('input',()=>{if(!$('storyId').value)$('slug').value=slugify($('title').value)});
+$('newStory').addEventListener('click',()=>editStory());
+$('cancelEdit').addEventListener('click',()=>$('editor').classList.add('hidden'));
+$('imageFile').addEventListener('change',async()=>{
+ const file=$('imageFile').files[0];if(!file)return;
+ if(file.size>10*1024*1024){$('uploadStatus').textContent='File exceeds 10 MB.';return}
+ const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const path='stories/'+crypto.randomUUID()+'.'+ext;
+ $('uploadStatus').textContent='Uploading…';
+ const {error}=await supabase.storage.from('site-media').upload(path,file,{contentType:file.type,upsert:false});
+ if(error){$('uploadStatus').textContent=error.message;return}
+ const {error:metaError}=await supabase.from('media_assets').insert({storage_path:path,alt_text:file.name,mime_type:file.type,size_bytes:file.size});
+ if(metaError){$('uploadStatus').textContent='Uploaded, but media record failed: '+metaError.message;return}
+ $('cover').value=path;$('uploadStatus').textContent='Uploaded. Image path added to story.';
+ await refreshMedia();
+});
+$('saveStory').addEventListener('click',async()=>{
+ const title=$('title').value.trim(),slug=$('slug').value.trim(),body=$('body').value;
+ if(!title||!slug||!body){message('editorStatus','Title, slug and story text are required.','error');return}
+ const payload={title,slug,excerpt:$('excerpt').value,body,language:$('language').value,sort_order:Number($('sortOrder').value)||0,cover_image_path:$('cover').value.trim()||null,is_published:$('published').checked,published_at:$('published').checked?new Date().toISOString():null,updated_at:new Date().toISOString()};
+ const id=$('storyId').value;
+ const {error}=id?await supabase.from('stories').update(payload).eq('id',id):await supabase.from('stories').insert(payload);
+ if(error){message('editorStatus',error.message,'error');return}
+ message('editorStatus','Saved successfully.','ok');$('editor').classList.add('hidden');await refresh();
+});
+$('deleteStory').addEventListener('click',async()=>{
+ const id=$('storyId').value;if(!id||!confirm('Delete this story permanently?'))return;
+ const {error}=await supabase.from('stories').delete().eq('id',id);
+ if(error){message('editorStatus',error.message,'error');return}
+ $('editor').classList.add('hidden');await refresh();
+});
+$('loginBtn').addEventListener('click',async()=>{
+ message('loginStatus','Signing in…');const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ if(error){message('loginStatus',error.message,'error');return}await boot();
+});
+$('forgotPasswordBtn').addEventListener('click',async()=>{
+ const email=$('email').value.trim();
+ if(!email){message('loginStatus','Enter your administrator email first.','error');return}
+ const btn=$('forgotPasswordBtn');btn.disabled=true;
+ message('loginStatus','Requesting a password reset link…');
+ const redirectTo=new URL('admin.html',window.location.origin).toString();
+ const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo});
+ if(error){message('loginStatus',error.message,'error');btn.disabled=false;return}
+ message('loginStatus','If the address is registered, a password reset link has been sent. Open it on this device.','ok');
+ setTimeout(()=>{btn.disabled=false},60000);
+});
+$('updatePasswordBtn').addEventListener('click',async()=>{
+ const password=$('newPassword').value;
+ if(password.length<8){message('recoveryStatus','Use at least 8 characters.','error');return}
+ message('recoveryStatus','Updating password…');
+ const {error}=await supabase.auth.updateUser({password});
+ if(error){message('recoveryStatus',error.message,'error');return}
+ await supabase.auth.signOut();
+ $('recovery').classList.add('hidden');$('login').classList.remove('hidden');
+ message('loginStatus','Password updated. Sign in with your new password.','ok');
+});
+$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();location.reload()});
+async function boot(){
+ const ok=await currentAdmin();
+ if(!ok){$('workspace').classList.add('hidden');$('login').classList.remove('hidden');message('loginStatus','Signed in, but this account does not have administrator access.','error');return}
+ $('login').classList.add('hidden');$('workspace').classList.remove('hidden');await refresh();
+}
+supabase.auth.onAuthStateChange((event)=>{
+ if(event==='PASSWORD_RECOVERY'){
+  $('login').classList.add('hidden');$('workspace').classList.add('hidden');$('recovery').classList.remove('hidden');
+ } else if(event==='SIGNED_IN'){setTimeout(boot,0)}
+});
+boot();
+</script>
+</body></html>
