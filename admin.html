@@ -29,6 +29,13 @@ button{border:0;border-radius:8px;padding:11px 16px;background:var(--gold);color
 <label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
 <button id="loginBtn">Sign in</button><div id="loginStatus" class="status" role="status">Administrator access only.</div>
 </section>
+<section id="recovery" class="panel hidden">
+<h1>Choose a new password</h1>
+<p class="muted">Set a new password for the administrator account.</p>
+<label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8">
+<button id="updatePasswordBtn">Update password</button>
+<div id="recoveryStatus" class="status" role="status">Enter a new password.</div>
+</section>
 <section id="workspace" class="hidden">
 <div class="panel">
 <div class="grid"><div><h1>Story archive</h1><p class="muted">Create, edit and publish stories.</p></div><div style="text-align:right"><button class="secondary" id="newStory">＋ New story</button><button class="secondary" id="logout">Sign out</button></div></div>
@@ -124,13 +131,27 @@ $('loginBtn').addEventListener('click',async()=>{
  message('loginStatus','Signing in…');const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
  if(error){message('loginStatus',error.message,'error');return}await boot();
 });
+$('updatePasswordBtn').addEventListener('click',async()=>{
+ const password=$('newPassword').value;
+ if(password.length<8){message('recoveryStatus','Use at least 8 characters.','error');return}
+ message('recoveryStatus','Updating password…');
+ const {error}=await supabase.auth.updateUser({password});
+ if(error){message('recoveryStatus',error.message,'error');return}
+ await supabase.auth.signOut();
+ $('recovery').classList.add('hidden');$('login').classList.remove('hidden');
+ message('loginStatus','Password updated. Sign in with your new password.','ok');
+});
 $('logout').addEventListener('click',async()=>{await supabase.auth.signOut();location.reload()});
 async function boot(){
  const ok=await currentAdmin();
  if(!ok){$('workspace').classList.add('hidden');$('login').classList.remove('hidden');message('loginStatus','Signed in, but this account does not have administrator access.','error');return}
  $('login').classList.add('hidden');$('workspace').classList.remove('hidden');await refresh();
 }
-supabase.auth.onAuthStateChange(()=>{setTimeout(boot,0)});
+supabase.auth.onAuthStateChange((event)=>{
+ if(event==='PASSWORD_RECOVERY'){
+  $('login').classList.add('hidden');$('workspace').classList.add('hidden');$('recovery').classList.remove('hidden');
+ } else if(event==='SIGNED_IN'){setTimeout(boot,0)}
+});
 boot();
 </script>
 </body></html>
