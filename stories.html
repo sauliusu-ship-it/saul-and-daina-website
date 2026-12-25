@@ -4182,4 +4182,4 @@ Life is real. Normality is optional.</p></div>
 document.querySelectorAll('.story-toggle').forEach(button=>button.addEventListener('click',()=>{const body=document.getElementById(button.getAttribute('aria-controls'));const open=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!open));body.hidden=open;button.querySelector('.plus').textContent=open?'＋':'−';}));
 const search=document.getElementById('search'), cards=[...document.querySelectorAll('.story-card')], count=document.getElementById('count');
 search.addEventListener('input',()=>{const q=search.value.toLowerCase().trim();let visible=0;cards.forEach(card=>{const match=(card.dataset.title+' '+card.dataset.date+' '+card.innerText).toLowerCase().includes(q);card.hidden=!match;if(match)visible++;});count.textContent=visible+' of '+cards.length+' stories';});
-</script></body></html>
+</script><script type="module" src="stories-live.js"></script></body></html>
