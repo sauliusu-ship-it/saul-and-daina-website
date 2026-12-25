@@ -69,6 +69,8 @@ button{border:0;border-radius:8px;padding:11px 16px;background:var(--gold);color
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/+esm';
 const SUPABASE_URL='https://zbchujjagdllvrkwzbgu.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_Makh4mp2sk8I2jPLVdqsRw_8LvT2_7u';
+// Always send recovery links to the production admin page, never localhost or a temporary preview URL.
+const ADMIN_RECOVERY_URL='https://sauldainaweb.vercel.app/admin.html';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 function message(id,text,type=''){const el=$(id);el.textContent=text;el.className='status '+type}
@@ -136,8 +138,7 @@ $('forgotPasswordBtn').addEventListener('click',async()=>{
  if(!email){message('loginStatus','Enter your administrator email first.','error');return}
  const btn=$('forgotPasswordBtn');btn.disabled=true;
  message('loginStatus','Requesting a password reset link…');
- const redirectTo=new URL('admin.html',window.location.origin).toString();
- const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo});
+ const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:ADMIN_RECOVERY_URL});
  if(error){message('loginStatus',error.message,'error');btn.disabled=false;return}
  message('loginStatus','If the address is registered, a password reset link has been sent. Open it on this device.','ok');
  setTimeout(()=>{btn.disabled=false},60000);
