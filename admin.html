@@ -27,7 +27,7 @@ button{border:0;border-radius:8px;padding:11px 16px;background:var(--gold);color
 <h1>Content administration</h1><p class="muted">Sign in with the administrator account. Public registration is disabled.</p>
 <label for="email">Email</label><input id="email" type="email" autocomplete="username">
 <label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
-<button id="loginBtn">Sign in</button><div id="loginStatus" class="status" role="status">Administrator access only.</div>
+<button id="loginBtn">Sign in</button><button id="forgotPasswordBtn" class="secondary" type="button">Send password reset link</button><div id="loginStatus" class="status" role="status">Administrator access only.</div>
 </section>
 <section id="recovery" class="panel hidden">
 <h1>Choose a new password</h1>
@@ -130,6 +130,17 @@ $('deleteStory').addEventListener('click',async()=>{
 $('loginBtn').addEventListener('click',async()=>{
  message('loginStatus','Signing in…');const {error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
  if(error){message('loginStatus',error.message,'error');return}await boot();
+});
+$('forgotPasswordBtn').addEventListener('click',async()=>{
+ const email=$('email').value.trim();
+ if(!email){message('loginStatus','Enter your administrator email first.','error');return}
+ const btn=$('forgotPasswordBtn');btn.disabled=true;
+ message('loginStatus','Requesting a password reset link…');
+ const redirectTo=new URL('admin.html',window.location.origin).toString();
+ const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo});
+ if(error){message('loginStatus',error.message,'error');btn.disabled=false;return}
+ message('loginStatus','If the address is registered, a password reset link has been sent. Open it on this device.','ok');
+ setTimeout(()=>{btn.disabled=false},60000);
 });
 $('updatePasswordBtn').addEventListener('click',async()=>{
  const password=$('newPassword').value;
