@@ -67,7 +67,7 @@ button{border:0;border-radius:8px;padding:11px 16px;background:var(--gold);color
 </div>
 <div class="panel">
 <h2>Media library</h2><p class="muted">Images are publicly viewable when linked, but only an administrator can upload or delete them. Maximum file size: 10 MB.</p>
-<button class="secondary" id="importRecentFacebookCovers" type="button">Import the Happiest People cover only</button>
+<button class="secondary" id="importRecentFacebookCovers" type="button">Import the Longest Night cover only</button>
 <div id="facebookImportStatus" class="muted" role="status" aria-live="polite"></div>
 <div id="mediaList"></div>
 </div>
@@ -81,7 +81,7 @@ const ADMIN_RECOVERY_URL='https://sauldainaweb.vercel.app/admin.html';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 const recentFacebookCoverImports=[
- {slug:'the-happiest-people-on-earth-but-are-they-really-78',url:'https://scontent-fra9-1.xx.fbcdn.net/v/t39.30808-6/933702476_122131909641495612_2528945097887317234_n.jpg?stp=dst-jpg_p720x720_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=QTIVI5TUiBYQ7kNvwGrbQc3&_nc_oc=Adr9XBY-kZ20WB2gJRwxlT4hDbZ4C5p6RGZf8bwH7L--nmyD2qj6QBFCJ51avB0EW8&_nc_zt=23&_nc_ht=scontent-fra9-1.xx&edm=AJfPMC4EAAAA&_nc_gid=gD-5DcMvDUIyUKtC2ATP1g&_nc_tpa=Q5bMBQJZhUY3zEoMCfltFrJ9fCRWuZULF6nHt3MuFgSOHL7YfPRHEbusRR6pLW8DEL6V481w40Gz3ganNw&oh=00_AQaedmPoZkbPl12usnTcHi6O1p-1vqGKb0rzSs2C4wFgZw&oe=6B381C7C'}
+ {slug:'the-longest-night-the-shortest-memory-and-a-turkish-culinary-heritage-77',url:'https://scontent-fra5-1.xx.fbcdn.net/v/t39.30808-6/932421365_122131726839495612_9112291345345809040_n.jpg?stp=dst-jpg_p720x720_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=RarZzZUdbKoQ7kNvwGbH45y&_nc_oc=AdrxGQXDzvmKstTc9CRYNldLBlb4TLmBS-Wnic6KF7q2xSvb0T0aKgLfcW5BpSdxnr0&_nc_zt=23&_nc_ht=scontent-fra5-1.xx&edm=AFAHd2wEAAAA&_nc_gid=KmW-jozqov4oiKmltd-RIA&_nc_tpa=Q5bMBQIaQSkQIyIzL0EB1RSoMFkmiLy8LgXWi6CT4Ch7rcnpGw9lZTRIqbtyjzdEmTU6qVSTmKee3HDIXQ&oh=00_AQZRidFvJfHtN40cEdubrYNU2wIR6heiwu5DMYxsCb0EZQ&oe=6B37F5FB'}
 ];
 function message(id,text,type=''){const el=$(id);el.textContent=text;el.className='status '+type}
 function slugify(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
@@ -139,7 +139,7 @@ $('importRecentFacebookCovers').addEventListener('click',async()=>{
  try{
   for(let i=0;i<recentFacebookCoverImports.length;i++){
    const item=recentFacebookCoverImports[i];
-   $('facebookImportStatus').textContent='Importing Happiest People cover…';
+   $('facebookImportStatus').textContent='Importing The Longest Night cover…';
    const {data:story,error:lookupError}=await supabase.from('stories').select('id,title,cover_image_path').eq('slug',item.slug).maybeSingle();
    if(lookupError){failed.push(item.slug+': '+lookupError.message);continue}
    if(!story){failed.push(item.slug+': story not found');continue}
