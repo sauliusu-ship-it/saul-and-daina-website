@@ -46,8 +46,14 @@ button{border:0;border-radius:8px;padding:11px 16px;background:var(--gold);color
 <input type="hidden" id="storyId">
 <label for="title">Title</label><input id="title" maxlength="240" required>
 <label for="slug">URL slug</label><input id="slug" maxlength="180" required>
+<h3>English original</h3>
 <label for="excerpt">Short description</label><textarea id="excerpt" style="min-height:80px"></textarea>
 <label for="body">Story text</label><textarea id="body"></textarea>
+<hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+<h3>Lithuanian translation</h3>
+<label for="titleLt">Pavadinimas lietuviškai</label><input id="titleLt" maxlength="240">
+<label for="excerptLt">Trumpas aprašymas lietuviškai</label><textarea id="excerptLt" style="min-height:80px"></textarea>
+<label for="bodyLt">Istorijos tekstas lietuviškai</label><textarea id="bodyLt"></textarea>
 <div class="grid">
 <div><label for="language">Language</label><select id="language"><option value="en">English</option><option value="lt">Lithuanian</option><option value="it">Italian</option></select></div>
 <div><label for="sortOrder">Sort order</label><input id="sortOrder" type="number" value="0"></div>
@@ -61,6 +67,8 @@ button{border:0;border-radius:8px;padding:11px 16px;background:var(--gold);color
 </div>
 <div class="panel">
 <h2>Media library</h2><p class="muted">Images are publicly viewable when linked, but only an administrator can upload or delete them. Maximum file size: 10 MB.</p>
+<button class="secondary" id="importRecentFacebookCovers" type="button">Import the White Salad cover only</button>
+<div id="facebookImportStatus" class="muted" role="status" aria-live="polite"></div>
 <div id="mediaList"></div>
 </div>
 </section>
@@ -72,6 +80,9 @@ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_Makh4mp2sk8I2jPLVdqsRw_8LvT2_7u';
 const ADMIN_RECOVERY_URL='https://sauldainaweb.vercel.app/admin.html';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
+const recentFacebookCoverImports=[
+ {slug:'white-salad-french-in-moscow-russian-in-italy-lithuanian-in-our-fridge-83',url:'https://scontent-fra3-2.xx.fbcdn.net/v/t39.30808-6/984566560_122133488667495612_931079052750501437_n.jpg?stp=dst-jpg_p720x720_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=UWplCJHdRpgQ7kNvwGhFVOp&_nc_oc=Adq3kZIcjXjnFOSuP0i4OASSMlzBlHCF8hP1fYsxAAy4GhzE9LicCASDNooFAr_HQZo&_nc_zt=23&_nc_ht=scontent-fra3-2.xx&edm=AFAHd2wEAAAA&_nc_gid=IQbsE0hQB3hTcBadzAyOyg&_nc_tpa=Q5bMBQL4nSRIn5ANhMowgzOzFb21PVf6eHjMICHzLGBjgatcqt5m21-Yx3mqxHhv1O3zjZFYnzpeBkt95Q&oh=00_AQaWmNcKgAoJ4hs4iKz2hkKIWSzhaocaqfvWieu91EA3eA&oe=6B381753'}
+];
 function message(id,text,type=''){const el=$(id);el.textContent=text;el.className='status '+type}
 function slugify(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -83,7 +94,7 @@ async function currentAdmin(){
 async function refresh(){
  const {data:stories,error}=await supabase.from('stories').select('*').order('sort_order').order('created_at',{ascending:false});
  if(error){message('loginStatus',error.message,'error');return}
- $('storyList').innerHTML=stories.length?stories.map(s=>'<div class="story-row"><div><strong>'+esc(s.title)+'</strong><small>'+esc(s.language)+' · '+(s.is_published?'Published':'Draft')+' · '+esc(s.slug)+'</small></div><div class="actions"><button class="secondary" data-edit="'+s.id+'">Edit</button></div></div>').join(''):'<p class="muted">No stories in the database yet.</p>';
+ $('storyList').innerHTML=stories.length?stories.map(s=>'<div class="story-row"><div><strong>'+esc(s.title)+'</strong><small>'+esc(s.language)+' · '+(s.is_published?'Published':'Draft')+' · '+(s.body_lt?'LT ready':'LT pending')+' · '+esc(s.slug)+'</small></div><div class="actions"><button class="secondary" data-edit="'+s.id+'">Edit</button></div></div>').join(''):'<p class="muted">No stories in the database yet.</p>';
  $('storyList').onclick=(event)=>{
   const button=event.target.closest('button[data-edit]');
   if(!button)return;
@@ -102,7 +113,7 @@ async function refreshMedia(){
 }
 function editStory(s=null){
  $('editor').classList.remove('hidden');$('editorTitle').textContent=s?'Edit story':'New story';
- $('storyId').value=s?.id||'';$('title').value=s?.title||'';$('slug').value=s?.slug||'';$('excerpt').value=s?.excerpt||'';$('body').value=s?.body||'';$('language').value=s?.language||'en';$('sortOrder').value=s?.sort_order??0;$('cover').value=s?.cover_image_path||'';$('published').checked=!!s?.is_published;$('deleteStory').classList.toggle('hidden',!s);message('editorStatus','Changes are saved to Supabase.');
+ $('storyId').value=s?.id||'';$('storyId').dataset.publishedAt=s?.published_at||'';$('title').value=s?.title||'';$('slug').value=s?.slug||'';$('excerpt').value=s?.excerpt||'';$('body').value=s?.body||'';$('titleLt').value=s?.title_lt||'';$('excerptLt').value=s?.excerpt_lt||'';$('bodyLt').value=s?.body_lt||'';$('language').value=s?.language||'en';$('sortOrder').value=s?.sort_order??0;$('cover').value=s?.cover_image_path||'';$('published').checked=!!s?.is_published;$('deleteStory').classList.toggle('hidden',!s);message('editorStatus','Changes are saved to Supabase.');
 }
 $('title').addEventListener('input',()=>{if(!$('storyId').value)$('slug').value=slugify($('title').value)});
 $('newStory').addEventListener('click',()=>editStory());
@@ -120,10 +131,38 @@ $('imageFile').addEventListener('change',async()=>{
  $('cover').value=path;$('uploadStatus').textContent='Uploaded. Image path added to story.';
  await refreshMedia();
 });
+$('importRecentFacebookCovers').addEventListener('click',async()=>{
+ if(!await currentAdmin()){$('facebookImportStatus').textContent='Administrator sign-in is required.';return}
+ const button=$('importRecentFacebookCovers');if(button.disabled)return;
+ button.disabled=true;
+ const completed=[],skipped=[],failed=[];
+ try{
+  for(let i=0;i<recentFacebookCoverImports.length;i++){
+   const item=recentFacebookCoverImports[i];
+   $('facebookImportStatus').textContent='Importing White Salad cover…';
+   const {data:story,error:lookupError}=await supabase.from('stories').select('id,title,cover_image_path').eq('slug',item.slug).maybeSingle();
+   if(lookupError){failed.push(item.slug+': '+lookupError.message);continue}
+   if(!story){failed.push(item.slug+': story not found');continue}
+   if(story.cover_image_path){skipped.push(story.title);continue}
+   const {data,error}=await supabase.functions.invoke('import-facebook-cover',{body:{source_url:item.url,story_title:story.title}});
+   if(error||!data?.path){failed.push(story.title+': '+(error?.message||data?.error||'image import failed'));continue}
+   const {error:updateError}=await supabase.from('stories').update({cover_image_path:data.path,updated_at:new Date().toISOString()}).eq('id',story.id);
+   if(updateError){
+    await supabase.storage.from('site-media').remove([data.path]);
+    await supabase.from('media_assets').delete().eq('storage_path',data.path);
+    failed.push(story.title+': '+updateError.message);continue;
+   }
+   completed.push(story.title);
+  }
+  $('facebookImportStatus').textContent='Imported '+completed.length+' cover(s); skipped '+skipped.length+' already assigned; failed '+failed.length+'. '+(failed.length?failed.join(' | '):'');
+  await refresh();
+ }catch(error){$('facebookImportStatus').textContent='Import stopped: '+error.message}
+ finally{button.disabled=false}
+});
 $('saveStory').addEventListener('click',async()=>{
  const title=$('title').value.trim(),slug=$('slug').value.trim(),body=$('body').value;
  if(!title||!slug||!body){message('editorStatus','Title, slug and story text are required.','error');return}
- const payload={title,slug,excerpt:$('excerpt').value,body,language:$('language').value,sort_order:Number($('sortOrder').value)||0,cover_image_path:$('cover').value.trim()||null,is_published:$('published').checked,published_at:$('published').checked?new Date().toISOString():null,updated_at:new Date().toISOString()};
+ const payload={title,slug,excerpt:$('excerpt').value,body,title_lt:$('titleLt').value.trim()||null,excerpt_lt:$('excerptLt').value.trim()||null,body_lt:$('bodyLt').value||null,language:$('language').value,sort_order:Number($('sortOrder').value)||0,cover_image_path:$('cover').value.trim()||null,is_published:$('published').checked,published_at:$('storyId').dataset.publishedAt||($('published').checked?new Date().toISOString():null),updated_at:new Date().toISOString()};
  const id=$('storyId').value;
  const {error}=id?await supabase.from('stories').update(payload).eq('id',id):await supabase.from('stories').insert(payload);
  if(error){message('editorStatus',error.message,'error');return}
