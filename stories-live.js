@@ -4,7 +4,7 @@ const archive=document.getElementById('archive');
 const count=document.getElementById('count');
 const search=document.getElementById('search');
 async function load(){
- const {data,error}=await client.from('stories').select('id,title,excerpt,body,language,cover_image_path,published_at').eq('is_published',true).order('published_at',{ascending:false});
+ const {data,error}=await client.from('stories').select('id,title,title_lt,excerpt,excerpt_lt,body,body_lt,language,cover_image_path,published_at').eq('is_published',true).order('published_at',{ascending:false});
  if(error){console.error('Could not load published stories:',error.message);return;}
  for(const story of data){
   const article=document.createElement('article');
