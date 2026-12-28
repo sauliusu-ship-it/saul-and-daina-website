@@ -16,8 +16,10 @@ async function load(){
   button.className='story-toggle';button.type='button';button.setAttribute('aria-controls',bodyId);button.setAttribute('aria-expanded','false');
   const label=document.createElement('span');
   const title=document.createElement('strong');title.textContent=story.title;
+  label.append(title);
+  if(story.title_lt){const translatedTitle=document.createElement('small');translatedTitle.className='story-title-lt';translatedTitle.textContent=story.title_lt;label.append(translatedTitle);}
   const meta=document.createElement('small');meta.textContent='Published: '+(story.published_at?new Date(story.published_at).toLocaleDateString():'')+' · '+(story.language||'en').toUpperCase();
-  label.append(title,meta);
+  label.append(meta);
   const plus=document.createElement('span');plus.className='plus';plus.textContent='＋';
   button.append(label,plus);
   const body=document.createElement('div');body.className='story-body';body.hidden=true;body.id=bodyId;
@@ -26,8 +28,17 @@ async function load(){
    image.src=story.cover_image_path.startsWith('http')?story.cover_image_path:client.storage.from('site-media').getPublicUrl(story.cover_image_path).data.publicUrl;
    body.append(image);
   }
-  if(story.excerpt){const excerpt=document.createElement('p');const strong=document.createElement('strong');strong.textContent=story.excerpt;excerpt.append(strong);body.append(excerpt);}
-  const text=document.createElement('p');text.textContent=story.body;body.append(text);
+  const bilingual=document.createElement('div');bilingual.className=story.body_lt?'story-bilingual':'story-language-single';
+  const english=document.createElement('section');english.className='story-language';
+  const englishHeading=document.createElement('h3');englishHeading.textContent='English';english.append(englishHeading);
+  if(story.excerpt){const excerpt=document.createElement('p');excerpt.className='story-excerpt';excerpt.textContent=story.excerpt;english.append(excerpt);}
+  const englishText=document.createElement('p');englishText.textContent=story.body;english.append(englishText);bilingual.append(english);
+  if(story.body_lt){const lithuanian=document.createElement('section');lithuanian.className='story-language';
+   const lithuanianHeading=document.createElement('h3');lithuanianHeading.textContent='Lietuviškai';lithuanian.append(lithuanianHeading);
+   if(story.excerpt_lt){const excerptLt=document.createElement('p');excerptLt.className='story-excerpt';excerptLt.textContent=story.excerpt_lt;lithuanian.append(excerptLt);}
+   const lithuanianText=document.createElement('p');lithuanianText.textContent=story.body_lt;lithuanian.append(lithuanianText);bilingual.append(lithuanian);
+  }
+  body.append(bilingual);
   button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!open));body.hidden=open;plus.textContent=open?'＋':'−';});
   article.append(button,body);archive.prepend(article);
  }
