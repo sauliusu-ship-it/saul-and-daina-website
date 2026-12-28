@@ -108,7 +108,7 @@ async function refreshMedia(){
 }
 function editStory(s=null){
  $('editor').classList.remove('hidden');$('editorTitle').textContent=s?'Edit story':'New story';
- $('storyId').value=s?.id||'';$('title').value=s?.title||'';$('slug').value=s?.slug||'';$('excerpt').value=s?.excerpt||'';$('body').value=s?.body||'';$('titleLt').value=s?.title_lt||'';$('excerptLt').value=s?.excerpt_lt||'';$('bodyLt').value=s?.body_lt||'';$('language').value=s?.language||'en';$('sortOrder').value=s?.sort_order??0;$('cover').value=s?.cover_image_path||'';$('published').checked=!!s?.is_published;$('deleteStory').classList.toggle('hidden',!s);message('editorStatus','Changes are saved to Supabase.');
+ $('storyId').value=s?.id||'';$('storyId').dataset.publishedAt=s?.published_at||'';$('title').value=s?.title||'';$('slug').value=s?.slug||'';$('excerpt').value=s?.excerpt||'';$('body').value=s?.body||'';$('titleLt').value=s?.title_lt||'';$('excerptLt').value=s?.excerpt_lt||'';$('bodyLt').value=s?.body_lt||'';$('language').value=s?.language||'en';$('sortOrder').value=s?.sort_order??0;$('cover').value=s?.cover_image_path||'';$('published').checked=!!s?.is_published;$('deleteStory').classList.toggle('hidden',!s);message('editorStatus','Changes are saved to Supabase.');
 }
 $('title').addEventListener('input',()=>{if(!$('storyId').value)$('slug').value=slugify($('title').value)});
 $('newStory').addEventListener('click',()=>editStory());
@@ -129,7 +129,7 @@ $('imageFile').addEventListener('change',async()=>{
 $('saveStory').addEventListener('click',async()=>{
  const title=$('title').value.trim(),slug=$('slug').value.trim(),body=$('body').value;
  if(!title||!slug||!body){message('editorStatus','Title, slug and story text are required.','error');return}
- const payload={title,slug,excerpt:$('excerpt').value,body,title_lt:$('titleLt').value.trim()||null,excerpt_lt:$('excerptLt').value.trim()||null,body_lt:$('bodyLt').value||null,language:$('language').value,sort_order:Number($('sortOrder').value)||0,cover_image_path:$('cover').value.trim()||null,is_published:$('published').checked,published_at:$('published').checked?new Date().toISOString():null,updated_at:new Date().toISOString()};
+ const payload={title,slug,excerpt:$('excerpt').value,body,title_lt:$('titleLt').value.trim()||null,excerpt_lt:$('excerptLt').value.trim()||null,body_lt:$('bodyLt').value||null,language:$('language').value,sort_order:Number($('sortOrder').value)||0,cover_image_path:$('cover').value.trim()||null,is_published:$('published').checked,published_at:$('storyId').dataset.publishedAt||($('published').checked?new Date().toISOString():null),updated_at:new Date().toISOString()};
  const id=$('storyId').value;
  const {error}=id?await supabase.from('stories').update(payload).eq('id',id):await supabase.from('stories').insert(payload);
  if(error){message('editorStatus',error.message,'error');return}
