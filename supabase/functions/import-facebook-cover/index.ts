@@ -143,7 +143,8 @@ Deno.serve(async (req: Request) => {
       ? payload.story_title.slice(0, 240)
       : "SAUL & D’ai’na story cover";
 
-    const { error: uploadError } = await supabase.storage.from("site-media").upload(path, bytes, {
+    const imageBlob = new Blob([bytes], { type: mimeType });
+    const { error: uploadError } = await supabase.storage.from("site-media").upload(path, imageBlob, {
       contentType: mimeType,
       cacheControl: "31536000",
       upsert: false,
