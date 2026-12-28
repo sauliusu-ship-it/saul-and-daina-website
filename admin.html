@@ -67,7 +67,7 @@ button{border:0;border-radius:8px;padding:11px 16px;background:var(--gold);color
 </div>
 <div class="panel">
 <h2>Media library</h2><p class="muted">Images are publicly viewable when linked, but only an administrator can upload or delete them. Maximum file size: 10 MB.</p>
-<button class="secondary" id="importRecentFacebookCovers" type="button">Import the White Salad cover only</button>
+<button class="secondary" id="importRecentFacebookCovers" type="button">Import the Peter Pan cover only</button>
 <div id="facebookImportStatus" class="muted" role="status" aria-live="polite"></div>
 <div id="mediaList"></div>
 </div>
@@ -81,7 +81,7 @@ const ADMIN_RECOVERY_URL='https://sauldainaweb.vercel.app/admin.html';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 const recentFacebookCoverImports=[
- {slug:'white-salad-french-in-moscow-russian-in-italy-lithuanian-in-our-fridge-83',url:'https://scontent-fra3-2.xx.fbcdn.net/v/t39.30808-6/984566560_122133488667495612_931079052750501437_n.jpg?stp=dst-jpg_p720x720_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=UWplCJHdRpgQ7kNvwGhFVOp&_nc_oc=Adq3kZIcjXjnFOSuP0i4OASSMlzBlHCF8hP1fYsxAAy4GhzE9LicCASDNooFAr_HQZo&_nc_zt=23&_nc_ht=scontent-fra3-2.xx&edm=AFAHd2wEAAAA&_nc_gid=IQbsE0hQB3hTcBadzAyOyg&_nc_tpa=Q5bMBQL4nSRIn5ANhMowgzOzFb21PVf6eHjMICHzLGBjgatcqt5m21-Yx3mqxHhv1O3zjZFYnzpeBkt95Q&oh=00_AQaWmNcKgAoJ4hs4iKz2hkKIWSzhaocaqfvWieu91EA3eA&oe=6B381753'}
+ {slug:'peter-pan-syndrome-or-men-who-still-dont-want-to-grow-up-82',url:'https://scontent-fra3-2.xx.fbcdn.net/v/t39.30808-6/938275819_122133377571495612_8095347408938029960_n.jpg?stp=dst-jpg_p720x720_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=a5zG0eBGumcQ7kNvwHMGaKS&_nc_oc=AdqwB9shGQRpKjxSaf1tg7QcHHPhezTagB3sGfqwvWZNBytr7BJ4hautWnwWbpzQKH0&_nc_zt=23&_nc_ht=scontent-fra3-2.xx&edm=AFAHd2wEAAAA&_nc_gid=4LHXCzKQycyPw6D69mgFYA&_nc_tpa=Q5bMBQJwzNiQ13O5hdQSH0XyhhPpu2Q87rvtKALBAxjH6mxVeE4VLaFY_bikFtzAZhHgbEYy61WF2McxNw&oh=00_AQZ5AoARACQVsBXlcdPXrdQRmMyERf6UDKp7VEgNqs0zXg&oe=6B38205D'}
 ];
 function message(id,text,type=''){const el=$(id);el.textContent=text;el.className='status '+type}
 function slugify(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
@@ -139,7 +139,7 @@ $('importRecentFacebookCovers').addEventListener('click',async()=>{
  try{
   for(let i=0;i<recentFacebookCoverImports.length;i++){
    const item=recentFacebookCoverImports[i];
-   $('facebookImportStatus').textContent='Importing White Salad cover…';
+   $('facebookImportStatus').textContent='Importing Peter Pan cover…';
    const {data:story,error:lookupError}=await supabase.from('stories').select('id,title,cover_image_path').eq('slug',item.slug).maybeSingle();
    if(lookupError){failed.push(item.slug+': '+lookupError.message);continue}
    if(!story){failed.push(item.slug+': story not found');continue}
