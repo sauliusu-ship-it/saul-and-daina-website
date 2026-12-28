@@ -67,7 +67,7 @@ button{border:0;border-radius:8px;padding:11px 16px;background:var(--gold);color
 </div>
 <div class="panel">
 <h2>Media library</h2><p class="muted">Images are publicly viewable when linked, but only an administrator can upload or delete them. Maximum file size: 10 MB.</p>
-<button class="secondary" id="importRecentFacebookCovers" type="button">Import the Christmas cover only</button>
+<button class="secondary" id="importRecentFacebookCovers" type="button">Import the Clint Eastwood cover only</button>
 <div id="facebookImportStatus" class="muted" role="status" aria-live="polite"></div>
 <div id="mediaList"></div>
 </div>
@@ -81,7 +81,7 @@ const ADMIN_RECOVERY_URL='https://sauldainaweb.vercel.app/admin.html';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 const recentFacebookCoverImports=[
- {slug:'christmas-gods-remote-work-and-a-rather-expensive-makeover-74',url:'https://scontent-fra9-1.xx.fbcdn.net/v/t39.30808-6/984500206_122132865003495612_6729561686236453000_n.jpg?stp=dst-jpg_p720x720_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=kYjQ0UwUMEcQ7kNvwEbTF7e&_nc_oc=AdpJ6ZvNwdF-YvzZtYEQwVMunki7ZvJ4inf-xWRJo129Sg3sKYmZi9M0UCxrVul2UGk&_nc_zt=23&_nc_ht=scontent-fra9-1.xx&edm=AFAHd2wEAAAA&_nc_gid=piNq6MEnVwdtBxC1lLBZGQ&_nc_tpa=Q5bMBQK2cIvINr0T4GnDUl4WAS0kCawwO_EUulJLPZvUAAtTEGg_-nk5FTJwvjG60LU-0tSPpQbGopi_kA&oh=00_AQYo-M5Ax7EMZt_NsXnVYEY71dq00KsblJMqB6935s8n-A&oe=6B380831'}
+ {slug:'clint-eastwood-the-man-with-no-name-we-will-never-forget-80',url:'https://scontent-fra5-1.xx.fbcdn.net/v/t39.30808-6/981384831_122132614797495612_4979939801503092093_n.jpg?stp=dst-jpg_p720x720_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=hGzau2Q35zUQ7kNvwF-6U44&_nc_oc=AdrAaK86DilmvgUXCQSBkE1gQmp-fyVKVTqQrX6lyT5chrOCsAdveMnhPpyCePHk940&_nc_zt=23&_nc_ht=scontent-fra5-1.xx&edm=AFAHd2wEAAAA&_nc_gid=ollJBtxsCkmCFhyoSHISJQ&_nc_tpa=Q5bMBQJeUYvYMmhqBYMbbrygmyiMDKpG9G5-6xXTJdE5slE6a0LGL2VICsLiH9Vk2K65HOIIFMQL-d6Bww&oh=00_AQbjeJmT5G2df2YwA50XSFMgAckVM2S8FkRs_qb88A-stA&oe=6B380830'}
 ];
 function message(id,text,type=''){const el=$(id);el.textContent=text;el.className='status '+type}
 function slugify(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
@@ -139,7 +139,7 @@ $('importRecentFacebookCovers').addEventListener('click',async()=>{
  try{
   for(let i=0;i<recentFacebookCoverImports.length;i++){
    const item=recentFacebookCoverImports[i];
-   $('facebookImportStatus').textContent='Importing Christmas cover…';
+   $('facebookImportStatus').textContent='Importing Clint Eastwood cover…';
    const {data:story,error:lookupError}=await supabase.from('stories').select('id,title,cover_image_path').eq('slug',item.slug).maybeSingle();
    if(lookupError){failed.push(item.slug+': '+lookupError.message);continue}
    if(!story){failed.push(item.slug+': story not found');continue}
