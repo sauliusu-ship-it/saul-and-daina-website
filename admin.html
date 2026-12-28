@@ -67,7 +67,7 @@ button{border:0;border-radius:8px;padding:11px 16px;background:var(--gold);color
 </div>
 <div class="panel">
 <h2>Media library</h2><p class="muted">Images are publicly viewable when linked, but only an administrator can upload or delete them. Maximum file size: 10 MB.</p>
-<button class="secondary" id="importRecentFacebookCovers" type="button">Import the Transistor cover only</button>
+<button class="secondary" id="importRecentFacebookCovers" type="button">Import the Happiest People cover only</button>
 <div id="facebookImportStatus" class="muted" role="status" aria-live="polite"></div>
 <div id="mediaList"></div>
 </div>
@@ -81,7 +81,7 @@ const ADMIN_RECOVERY_URL='https://sauldainaweb.vercel.app/admin.html';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 const recentFacebookCoverImports=[
- {slug:'the-transitors-birthday-or-ears-open-to-the-world-79',url:'https://scontent-fra3-1.xx.fbcdn.net/v/t39.30808-6/934771148_122132229795495612_6092120108421781928_n.jpg?stp=dst-jpg_p720x720_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=eLYVaPfxp2wQ7kNvwFr9dAf&_nc_oc=AdrxUhGmZ0QFPlV4CLyuJMZ1JLJmnnOztCa05T3Ms-AU9Lv3eBf9llabrDpNgXiAwRA&_nc_zt=23&_nc_ht=scontent-fra3-1.xx&edm=AFAHd2wEAAAA&_nc_gid=Lmbp_W5VrWiZOy_8LouD0w&_nc_tpa=Q5bMBQKVhQuPkvSvnIr3n6AYaDrE2ZCYnGVze95ndmrWZ9dDt5ZCSQg-CHdi5AIv43RnFspCiovllTC9RQ&oh=00_AQbHStr4y8Y4LLPDUOWqowBkRGz4aIu8S-NJPjAFkB1Dxw&oe=6B381F0C'}
+ {slug:'the-happiest-people-on-earth-but-are-they-really-78',url:'https://scontent-fra9-1.xx.fbcdn.net/v/t39.30808-6/933702476_122131909641495612_2528945097887317234_n.jpg?stp=dst-jpg_p720x720_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=QTIVI5TUiBYQ7kNvwGrbQc3&_nc_oc=Adr9XBY-kZ20WB2gJRwxlT4hDbZ4C5p6RGZf8bwH7L--nmyD2qj6QBFCJ51avB0EW8&_nc_zt=23&_nc_ht=scontent-fra9-1.xx&edm=AJfPMC4EAAAA&_nc_gid=gD-5DcMvDUIyUKtC2ATP1g&_nc_tpa=Q5bMBQJZhUY3zEoMCfltFrJ9fCRWuZULF6nHt3MuFgSOHL7YfPRHEbusRR6pLW8DEL6V481w40Gz3ganNw&oh=00_AQaedmPoZkbPl12usnTcHi6O1p-1vqGKb0rzSs2C4wFgZw&oe=6B381C7C'}
 ];
 function message(id,text,type=''){const el=$(id);el.textContent=text;el.className='status '+type}
 function slugify(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
@@ -139,7 +139,7 @@ $('importRecentFacebookCovers').addEventListener('click',async()=>{
  try{
   for(let i=0;i<recentFacebookCoverImports.length;i++){
    const item=recentFacebookCoverImports[i];
-   $('facebookImportStatus').textContent='Importing Transistor cover…';
+   $('facebookImportStatus').textContent='Importing Happiest People cover…';
    const {data:story,error:lookupError}=await supabase.from('stories').select('id,title,cover_image_path').eq('slug',item.slug).maybeSingle();
    if(lookupError){failed.push(item.slug+': '+lookupError.message);continue}
    if(!story){failed.push(item.slug+': story not found');continue}
