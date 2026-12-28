@@ -31,6 +31,9 @@ async function load(){
   button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!open));body.hidden=open;plus.textContent=open?'＋':'−';});
   article.append(button,body);archive.append(article);
  }
+ const cards=[...archive.querySelectorAll('.story-card')];
+ cards.sort((a,b)=>new Date(b.dataset.date||0).getTime()-new Date(a.dataset.date||0).getTime());
+ cards.forEach(card=>archive.append(card));
  if(data.length)count.textContent=document.querySelectorAll('.story-card').length+' stories';
 }
 load();
