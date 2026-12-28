@@ -41,7 +41,7 @@ async function load(){
   body.append(bilingual);
   button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!open));body.hidden=open;plus.textContent=open?'＋':'−';});
   article.append(button,body);
-  const titleKey=value=>(value||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim().toLowerCase();
+  const titleKey=value=>(value||'').normalize('NFKD').replace(/\\p{M}/gu,'').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim().toLowerCase();
   const existing=[...archive.querySelectorAll('.story-card')].find(card=>{
    const existingTitle=card.dataset.title||card.querySelector('.story-toggle strong')?.textContent||'';
    return titleKey(existingTitle)===titleKey(story.title);
