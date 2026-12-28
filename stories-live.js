@@ -29,7 +29,7 @@ async function load(){
   if(story.excerpt){const excerpt=document.createElement('p');const strong=document.createElement('strong');strong.textContent=story.excerpt;excerpt.append(strong);body.append(excerpt);}
   const text=document.createElement('p');text.textContent=story.body;body.append(text);
   button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!open));body.hidden=open;plus.textContent=open?'＋':'−';});
-  article.append(button,body);archive.prepend(article);
+  article.append(button,body);archive.append(article);
  }
  if(data.length)count.textContent=document.querySelectorAll('.story-card').length+' stories';
 }
