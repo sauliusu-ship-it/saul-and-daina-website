@@ -46,8 +46,16 @@ button{border:0;border-radius:8px;padding:11px 16px;background:var(--gold);color
 <input type="hidden" id="storyId">
 <label for="title">Title</label><input id="title" maxlength="240" required>
 <label for="slug">URL slug</label><input id="slug" maxlength="180" required>
+<h3>English original</h3>
+<label for="title">Title</label><input id="title" maxlength="240" required>
+<label for="slug">URL slug</label><input id="slug" maxlength="180" required>
 <label for="excerpt">Short description</label><textarea id="excerpt" style="min-height:80px"></textarea>
 <label for="body">Story text</label><textarea id="body"></textarea>
+<hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+<h3>Lithuanian translation</h3>
+<label for="titleLt">Pavadinimas lietuviškai</label><input id="titleLt" maxlength="240">
+<label for="excerptLt">Trumpas aprašymas lietuviškai</label><textarea id="excerptLt" style="min-height:80px"></textarea>
+<label for="bodyLt">Istorijos tekstas lietuviškai</label><textarea id="bodyLt"></textarea>
 <div class="grid">
 <div><label for="language">Language</label><select id="language"><option value="en">English</option><option value="lt">Lithuanian</option><option value="it">Italian</option></select></div>
 <div><label for="sortOrder">Sort order</label><input id="sortOrder" type="number" value="0"></div>
@@ -83,7 +91,7 @@ async function currentAdmin(){
 async function refresh(){
  const {data:stories,error}=await supabase.from('stories').select('*').order('sort_order').order('created_at',{ascending:false});
  if(error){message('loginStatus',error.message,'error');return}
- $('storyList').innerHTML=stories.length?stories.map(s=>'<div class="story-row"><div><strong>'+esc(s.title)+'</strong><small>'+esc(s.language)+' · '+(s.is_published?'Published':'Draft')+' · '+esc(s.slug)+'</small></div><div class="actions"><button class="secondary" data-edit="'+s.id+'">Edit</button></div></div>').join(''):'<p class="muted">No stories in the database yet.</p>';
+ $('storyList').innerHTML=stories.length?stories.map(s=>'<div class="story-row"><div><strong>'+esc(s.title)+'</strong><small>'+esc(s.language)+' · '+(s.is_published?'Published':'Draft')+' · '+(s.body_lt?'LT ready':'LT pending')+' · '+esc(s.slug)+'</small></div><div class="actions"><button class="secondary" data-edit="'+s.id+'">Edit</button></div></div>').join(''):'<p class="muted">No stories in the database yet.</p>';
  $('storyList').onclick=(event)=>{
   const button=event.target.closest('button[data-edit]');
   if(!button)return;
@@ -102,7 +110,7 @@ async function refreshMedia(){
 }
 function editStory(s=null){
  $('editor').classList.remove('hidden');$('editorTitle').textContent=s?'Edit story':'New story';
- $('storyId').value=s?.id||'';$('title').value=s?.title||'';$('slug').value=s?.slug||'';$('excerpt').value=s?.excerpt||'';$('body').value=s?.body||'';$('language').value=s?.language||'en';$('sortOrder').value=s?.sort_order??0;$('cover').value=s?.cover_image_path||'';$('published').checked=!!s?.is_published;$('deleteStory').classList.toggle('hidden',!s);message('editorStatus','Changes are saved to Supabase.');
+ $('storyId').value=s?.id||'';$('title').value=s?.title||'';$('slug').value=s?.slug||'';$('excerpt').value=s?.excerpt||'';$('body').value=s?.body||'';$('titleLt').value=s?.title_lt||'';$('excerptLt').value=s?.excerpt_lt||'';$('bodyLt').value=s?.body_lt||'';$('language').value=s?.language||'en';$('sortOrder').value=s?.sort_order??0;$('cover').value=s?.cover_image_path||'';$('published').checked=!!s?.is_published;$('deleteStory').classList.toggle('hidden',!s);message('editorStatus','Changes are saved to Supabase.');
 }
 $('title').addEventListener('input',()=>{if(!$('storyId').value)$('slug').value=slugify($('title').value)});
 $('newStory').addEventListener('click',()=>editStory());
@@ -123,7 +131,7 @@ $('imageFile').addEventListener('change',async()=>{
 $('saveStory').addEventListener('click',async()=>{
  const title=$('title').value.trim(),slug=$('slug').value.trim(),body=$('body').value;
  if(!title||!slug||!body){message('editorStatus','Title, slug and story text are required.','error');return}
- const payload={title,slug,excerpt:$('excerpt').value,body,language:$('language').value,sort_order:Number($('sortOrder').value)||0,cover_image_path:$('cover').value.trim()||null,is_published:$('published').checked,published_at:$('published').checked?new Date().toISOString():null,updated_at:new Date().toISOString()};
+ const payload={title,slug,excerpt:$('excerpt').value,body,title_lt:$('titleLt').value.trim()||null,excerpt_lt:$('excerptLt').value.trim()||null,body_lt:$('bodyLt').value||null,language:$('language').value,sort_order:Number($('sortOrder').value)||0,cover_image_path:$('cover').value.trim()||null,is_published:$('published').checked,published_at:$('published').checked?new Date().toISOString():null,updated_at:new Date().toISOString()};
  const id=$('storyId').value;
  const {error}=id?await supabase.from('stories').update(payload).eq('id',id):await supabase.from('stories').insert(payload);
  if(error){message('editorStatus',error.message,'error');return}
