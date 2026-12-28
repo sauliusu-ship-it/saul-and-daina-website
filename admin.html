@@ -139,7 +139,7 @@ $('importRecentFacebookCovers').addEventListener('click',async()=>{
  try{
   for(let i=0;i<recentFacebookCoverImports.length;i++){
    const item=recentFacebookCoverImports[i];
-   $('facebookImportStatus').textContent='Importing White Salad cover…;
+   $('facebookImportStatus').textContent='Importing White Salad cover…';
    const {data:story,error:lookupError}=await supabase.from('stories').select('id,title,cover_image_path').eq('slug',item.slug).maybeSingle();
    if(lookupError){failed.push(item.slug+': '+lookupError.message);continue}
    if(!story){failed.push(item.slug+': story not found');continue}
